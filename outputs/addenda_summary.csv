@@ -1,0 +1,35 @@
+label,analysis,rule,quantity,value,lo,hi,n,note
+added,critical change,R2,n_states,35,,,35,
+added,critical change,R2,critical_pct_median,0.9388900030399272,0.21297691322807938,6.249592242114421,35,1.96 SE of the change as % of the 2022 score; lo and hi = range
+added,critical change,R2,abs_pct_change_median,3.1996337267895703,,,35,
+added,critical change,R2,critical_add_range,,5.990295001279797,8.014675521852219,35,"tau2 9.332732024643803, phi 30.269839630353182 (posthoc_summary.csv, binomial)"
+added,critical change,R2,critical_add_pct_range,,6.690556936213589,9.401844540718416,35,"tau2 9.332732024643803, phi 30.269839630353182 (posthoc_summary.csv, binomial)"
+added,critical change,R2,critical_mult_pct_range,,1.1717570855407133,34.38402726588285,35,"tau2 9.332732024643803, phi 30.269839630353182 (posthoc_summary.csv, binomial)"
+added,power,,power80_factor,1.4293877551020409,,,,(1.96 + 0.8416) / 1.96
+added,power,R2,rho_detectable_80,0.6175938770637595,,,19,tanh((1.96 + 0.8416) sqrt(1.06 / (n - 3)))
+added,R1 against R2,"R1,R2",n_verdicts_agree,33,,,35,disagree: Dadra and Nagar Haveli and Daman and Diu (beyond noise under R1 only); Ladakh (beyond noise under R2 only)
+added,R1 against R2,R2,n_funnel_high95_mult,2,,,,Madhya Pradesh; Uttar Pradesh
+added,R1 against R2,R1,n_funnel_high95_mult,3,,,,Assam; Haryana; Madhya Pradesh
+added,R1 against R2,"R1,R2",n_funnel_high95_mult_both,1,,,,Madhya Pradesh
+added,Oldham sensitivity,R2,oldham_r_no_LD,0.37897490879507495,-0.04671727109603106,0.6732995474903437,35,"without Lakshadweep; 10000 bootstrap draws, seed 20261120"
+added,Oldham sensitivity,R2,oldham_rho_no_LD,0.30056022408963584,-0.04335922195066284,0.5999015649725619,35,"without Lakshadweep; 10000 bootstrap draws, seed 20261120"
+added,Oldham sensitivity,R2,oldham_r_no_LD_LA,0.19528999987242757,-0.1526910963358407,0.4897263904246135,34,"without Lakshadweep and Ladakh; 10000 bootstrap draws, seed 20261120"
+added,Oldham sensitivity,R2,oldham_rho_no_LD_LA,0.23697478991596638,-0.11674585279205799,0.5413814274750576,34,"without Lakshadweep and Ladakh; 10000 bootstrap draws, seed 20261120"
+added,Oldham sensitivity,R1,oldham_r_no_LD,0.2721988234636512,-0.09102616068805623,0.5869689600390432,35,"without Lakshadweep; 10000 bootstrap draws, seed 20261120"
+added,Oldham sensitivity,R1,oldham_rho_no_LD,0.2857142857142857,-0.08042597575399171,0.6126060193481687,35,"without Lakshadweep; 10000 bootstrap draws, seed 20261120"
+added,Oldham sensitivity,R1,oldham_r_no_LD_LA,0.2390899771240348,-0.15244981319133175,0.5767358434763971,34,"without Lakshadweep and Ladakh; 10000 bootstrap draws, seed 20261120"
+added,Oldham sensitivity,R1,oldham_rho_no_LD_LA,0.2568372803666921,-0.12134307324569278,0.5871246108978816,34,"without Lakshadweep and Ladakh; 10000 bootstrap draws, seed 20261120"
+added,Q1 band,R2,indicator7_ratio_absorbing_max_excess,1.2659904812603775,,,,"1 + max violation / 10, indicator 9 at full points"
+added,Q1 decomposition,R2,excess_before,21.35218438224642,,,,
+added,Q1 decomposition,R2,excess_after_indicator3_scaling,2.1241781066499836,,,,
+added,Q1 decomposition,R2,share_removed,0.9005170586473503,,,,
+added,Q1 decomposition,R1,excess_before,26.271367008414842,,,,
+added,Q1 decomposition,R1,excess_after_indicator3_scaling,5.229208854173638,,,,
+added,Q1 decomposition,R1,share_removed,0.8009540633154454,,,,
+added,Q2 against base,,dirichlet_cv_c63_nine,,0.25,0.5448623679425841,9,sqrt((1 - w) / (w (c + 1))); lo and hi = range over the nine indicators
+added,Q2 against base,R2,rho_base_c63,0.9829131652661064,0.9445378151260503,0.9955182072829132,10000,median and 2.5th-97.5th percentiles; seed 20261117
+added,Q2 against base,R2,rho_base_alpha1,0.8764705882352941,0.72296918767507,0.9708683473389355,10000,median and 2.5th-97.5th percentiles; seed 20261117
+added,Q2 against base,R2,leave_out_4_largest_move,14.0,,,,Lakshadweep: rank 4 to 18
+added,Q2 against base,R2,fifth_retention_lowest,0.4578,,,,Uttar Pradesh (top fifth)
+added,Q2 against base,R2,fifth_retention_lowest,0.4747,,,,Goa (bottom fifth)
+added,simulation,,observed_shortfall,0.3083039024296722,,,35,"1 - 1/k, k = 1.4457216160574415"

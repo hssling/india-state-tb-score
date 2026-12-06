@@ -4,7 +4,8 @@ Run as: python -I verification/check_all.py   (steps run from the repo root)
 
 Steps run as `python -I ...` subprocesses. The post hoc analyses (src/posthoc.py, plan
 section 13, 20 November 2026) run with the analyses, and check_posthoc_outputs recomputes
-their point values independently. After the analyses, `git status --porcelain`
+their point values independently. The analyses added after registration for the article
+version (src/addenda.py, December 2026, not in the plan) run after them. After the analyses, `git status --porcelain`
 on the generated outputs and extracted data must be empty, i.e. every committed output
 is reproduced byte for byte. In a copy without .git (a release archive), that step and
 check_plan_order print "SKIPPED: not a git checkout ..." and are counted as skipped: clone
@@ -30,6 +31,7 @@ STEPS = [
     ("q4_change", PY + ["src/q4_change.py"]),
     ("explore_udst (exploratory)", PY + ["src/explore_udst.py"]),
     ("posthoc (post hoc, internal review of the draft)", PY + ["src/posthoc.py"]),
+    ("addenda (added after registration, article version)", PY + ["src/addenda.py"]),
 ]
 CHECKS = [
     ("check_extraction_totals", PY + ["verification/check_extraction_totals.py"]),

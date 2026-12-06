@@ -19,8 +19,8 @@ authors:
       and Research Hospital, Tumkur, Karnataka, India
 license: MIT
 repository-code: "https://github.com/hssling/india-state-tb-score"
-version: "v1.1.0"
-date-released: "2026-11-20"
+version: "v1.2.0"
+date-released: "2026-12-06"
 doi: "10.5281/zenodo.24323626"
 keywords:
   - tuberculosis

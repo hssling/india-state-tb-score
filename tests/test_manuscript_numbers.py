@@ -258,3 +258,37 @@ def test_outcome_context_strings_are_derived_and_required():
     assert w["ctx.died.states"] == "median 3.8% (range 0.0%–8.6%)"
     assert w["ctx.ltfu.states"] == "median 2.1% (range 0.0%–7.5%)"
     assert {"ctx.died.national", "ctx.ltfu.states"} <= set(cmn.want(ROOT))
+
+
+def _release_repo(tmp_path, readme_line, cff_version):
+    (tmp_path / "README.md").write_text(f"# x\n\n{readme_line}\n", encoding="utf-8")
+    (tmp_path / "CITATION.cff").write_text(f'cff-version: 1.2.0\nversion: "v{cff_version}"\n',
+                                           encoding="utf-8")
+    return tmp_path
+
+
+LINE = ("**Archived release:** v1.2.0, doi:[10.5281/zenodo.300](https://doi.org/10.5281/zenodo.300) "
+        "(v1.1.0: [10.5281/zenodo.200](https://doi.org/10.5281/zenodo.200); "
+        "v1.0.0: [10.5281/zenodo.100](https://doi.org/10.5281/zenodo.100))")
+
+
+def test_release_labels_pin_every_archived_version(tmp_path):
+    lab = cmn.release_labels(_release_repo(tmp_path, LINE, "1.2.0"))
+    assert lab["data.doi"] == "10.5281/zenodo.300" and lab["data.version"] == "version 1.2.0"
+    assert lab["data.doi@1.2.0"] == "10.5281/zenodo.300"
+    assert lab["data.doi@1.1.0"] == "10.5281/zenodo.200"
+    assert lab["data.version@1.1.0"] == "version 1.1.0"
+    assert lab["data.doi@1.0.0"] == "10.5281/zenodo.100"
+
+
+def test_release_labels_allow_a_release_in_preparation_but_not_an_older_citation(tmp_path):
+    assert cmn.release_labels(_release_repo(tmp_path, LINE, "1.3.0"))["data.version"] == "version 1.2.0"
+    with pytest.raises(ValueError, match="disagree"):
+        cmn.release_labels(_release_repo(tmp_path, LINE, "1.1.0"))
+    with pytest.raises(ValueError, match="disagree"):
+        cmn.release_labels(_release_repo(tmp_path, LINE, "1.1.9"))
+
+
+def test_jph_set_cites_the_release_it_was_frozen_at():
+    assert "data.doi@1.1.0" in cmn.JPH_REQUIRED and "data.doi" not in cmn.JPH_REQUIRED
+    assert any("{data.doi@1.1.0}" in s for s in cmn.JPH_SECTION_REQUIRED["Data availability"])

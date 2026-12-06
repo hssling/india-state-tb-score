@@ -436,19 +436,35 @@ TOL_BAND = 0.01  # plan 7.2: the band's tolerance
 
 def release_labels(root: Path) -> dict[str, str]:
     """The archived release (README's "Archived release" line and CITATION.cff) and the
-    registration commit (verification/check_plan_order.REGISTRATION)."""
+    registration commit (verification/check_plan_order.REGISTRATION).
+
+    data.doi and data.version are the latest archived release. Every archived release on
+    that line (the latest, and the earlier ones in its parenthesis as "vX.Y.Z: [doi]") also
+    gives data.doi@X.Y.Z and data.version@X.Y.Z, so that a manuscript set frozen at an
+    earlier release (the JPH set: 1.1.0) is still checked against the release it cites.
+    CITATION.cff may name the archived version or a later one (a release being prepared,
+    whose DOI Zenodo assigns only after the GitHub release); an earlier one is an error."""
     from verification.check_plan_order import REGISTRATION
     readme = (root / "README.md").read_text(encoding="utf-8")
+    line = next((ln for ln in readme.splitlines() if ln.startswith("**Archived release:**")), "")
     m = re.search(r"\*\*Archived release:\*\* v(\d+\.\d+\.\d+), doi:\[(10\.\d+/zenodo\.\d+)\]",
-                  readme)
+                  line)
     if not m:
         raise ValueError("README.md: no 'Archived release' line")
     cff = (root / "CITATION.cff").read_text(encoding="utf-8")
     v = re.search(r'^version: "v(\d+\.\d+\.\d+)"', cff, re.M)
-    if not v or v.group(1) != m.group(1):
+
+    def key(s: str) -> tuple[int, ...]:
+        return tuple(int(x) for x in s.split("."))
+    if not v or key(v.group(1)) < key(m.group(1)):
         raise ValueError("CITATION.cff and README.md disagree on the release version")
-    return {"data.doi": m.group(2), "data.version": f"version {m.group(1)}",
-            "methods.commit": f"commit {REGISTRATION[:7]}", "data.commit": REGISTRATION}
+    out = {"data.doi": m.group(2), "data.version": f"version {m.group(1)}",
+           "methods.commit": f"commit {REGISTRATION[:7]}", "data.commit": REGISTRATION}
+    for ver, doi in [(m.group(1), m.group(2))] + re.findall(
+            r"v(\d+\.\d+\.\d+): \[(10\.\d+/zenodo\.\d+)\]", line):
+        out[f"data.doi@{ver}"] = doi
+        out[f"data.version@{ver}"] = f"version {ver}"
+    return out
 
 
 def survey_not_covered(root: Path) -> dict[str, list[str]]:
@@ -1088,7 +1104,7 @@ JPH_SECTION_REQUIRED: dict[str, list[str]] = {
     # end matter (single-anonymised review: the repository is named)
     "Data availability": [
         "https://github.com/hssling/india-state-tb-score",
-        "https://doi.org/{data.doi} ({data.version})",
+        "https://doi.org/{data.doi@1.1.0} ({data.version@1.1.0})",
         "registered at commit {data.commit}, pushed on {methods.registration}",
     ],
 }
@@ -1108,7 +1124,7 @@ JPH_REQUIRED = [lab for lab in REQUIRED
     "q1.R1.residual_median_iqr", "q1.R2.residual_median_iqr", "q1.mismatch_points",
     "explore.a3_above_1", "q4.common_points", "q4.max_2023", "q4.example.*",
     "methods.cv_range", "methods.n_posthoc_entries", "q4.R3.all.exceeds",
-    "methods.commit", "data.doi", "data.version", "data.commit",
+    "methods.commit", "data.doi@1.1.0", "data.version@1.1.0", "data.commit",
 ]
 # the abstract no longer quotes the largest band violation (a shorter sentence);
 # it quotes the post hoc overdispersion count

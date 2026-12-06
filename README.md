@@ -67,6 +67,33 @@ are run under the registered primary rule R2 with R1 beside it.
 `verification/check_posthoc_outputs.py` recomputes their point values with independent
 code; the bootstrap intervals are reproduced by the seeded build.
 
+## Analyses added after registration (article version, December 2026)
+
+`src/addenda.py` holds analyses added in December 2026 for the article version of the
+study, after the registered, exploratory and post hoc analyses were complete. They are
+**not pre-specified and not logged in the plan**; every output row is labelled "added",
+and none replaces a registered result. They use the deposited functions and the committed
+outputs, and their own seed (20261205) for the simulation.
+
+1. **Critical change.** The registered Q4 noise threshold (1.96 SE of the change) as a
+   share of each state's 2022 score, with additive and multiplicative overdispersion,
+   and the change and correlation detectable with 80% power.
+2. **R1 against R2.** Registered Q4 verdicts and funnel positions of each state under both
+   rules.
+3. **Oldham sensitivity.** The regression-to-the-mean correlation without Lakshadweep, and
+   without Lakshadweep and Ladakh.
+4. **Q1 band.** The indicator 7 expenditure ratio that would absorb the largest excess
+   under R2, and the share of the total excess removed by the exploratory indicator 3
+   scaling.
+5. **Q2 against the base rebuilt ranking.** Rank correlation of each weight draw with the
+   base ranking (the deposited draws), the spread of the Dirichlet weights, the largest
+   move when indicator 4 is left out, and the lowest retention of a top or bottom fifth.
+6. **Known-truth simulation of the Q1 band.** Synthetic published scores are built under a
+   known rule from known inputs, with the unpublished indicators 7 and 9 drawn at random
+   (over 0 to 1, or near full achievement, 0.8 to 1); the band is applied under each
+   candidate rule, and with indicator 3 counts short by 5%, 10%, 20% and the observed
+   shortfall. Output: how often the band detects each error (2,000 replicates per scenario).
+
 ## Reproducing the analysis
 
 Python 3.11 or later. Analysis code uses the standard library only;
@@ -91,6 +118,7 @@ python -I src/q3_validity.py 2023
 python -I src/q4_change.py
 python -I src/explore_udst.py        # exploratory, logged in plan section 13
 python -I src/posthoc.py             # post hoc (internal review), plan section 13
+python -I src/addenda.py             # added after registration (article version), not in the plan
 
 # 4. Exhibits: tables and figures of the manuscript (written to manuscript/,
 #    which is kept private and not in this repository; needs matplotlib)
@@ -152,11 +180,19 @@ Outputs (`outputs/`):
 - `posthoc_summary.csv`: **post hoc**: overdispersion factor, between-state variance and
   counts outside the funnel limits; multiplicity counts; Oldham's correlation with its
   bootstrap interval; and the Q3 correlation with prevalence uncertainty propagated.
+- `addenda_summary.csv`: **added after registration, not in the plan** (December 2026):
+  critical change, power, R1 against R2, Oldham sensitivity, Q1 band decomposition and
+  Q2 against the base ranking.
+- `addenda_critical_change.csv`: **added**: for each state under R2, the critical change
+  with and without overdispersion, and the registered verdicts and funnel positions under
+  R2 and R1.
+- `addenda_simulation.csv`: **added**: detection rates of the Q1 band in the known-truth
+  simulation, by scenario.
 
 Code: `src/score.py` (indicator achievement and scoring rules), `src/states.py`
 (canonical state and union territory names), `src/extract/` (table extractors),
 `src/q1_reproduce.py` to `src/q4_change.py` (analyses), `src/explore_udst.py`
-(the exploratory analysis), `src/posthoc.py` (the post hoc analyses), `exhibits/` (the scripts that render the
+(the exploratory analysis), `src/posthoc.py` (the post hoc analyses), `src/addenda.py` (the analyses added after registration), `exhibits/` (the scripts that render the
 manuscript's tables and figures from `outputs/` and `data/`),
 `tools/fetch_sources.py` (download and verification), `tests/` (unit tests),
 `verification/` (checks). The analyses need the standard library only;
